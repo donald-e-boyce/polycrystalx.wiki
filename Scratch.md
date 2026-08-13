@@ -1,6 +1,12 @@
 # Thermal Expansion Demo
 
-This suite provides three simple examples illustrating how to use thermal expansion in the linear elasticity formulation for an isotropic material.
+This suite provides three simple examples illustrating how to use thermal expansion in the linear elasticity formulation.
+
+Note that this is an uncoupled calculation--there is no thermal solution. The assumption is that the temperature field is given, and the thermal expansion tensor field can be calculated and is taken as input data to the problem.  
+
+We set up three simple cases to illustrate how to run it. The first two are very simple and just show that it is working correctly. The third uses real material properties and a constructed temperature field.
+
+
 
 ## Inputs
 The mesh is a simple box mesh on the unit cube.  The microstructure is just a single crystal (material).  There are two materials available: an abstract material, named "identity-iso", that has a stiffness of the identity, _i.e._ the stress is the same as the strain, and a realistic material named "ti-64-bar-RT", which has properties for titanium (6 Al, 4V) bar at room temperature.
