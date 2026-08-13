@@ -9,7 +9,8 @@ We set up three simple cases to illustrate how to run it. The first two are very
 
 
 ## Inputs
-The mesh is a simple box mesh on the unit cube.  The microstructure is just a single crystal (material).  There are two materials available: an abstract material, named "identity-iso", that has a stiffness of the identity, _i.e._ the stress is the same as the strain, and a realistic material named "ti-64-bar-RT", which has properties for titanium (6 Al, 4V) bar at room temperature.
+The mesh is a simple box mesh on the unit cube.  There are two materials available: an abstract material, named "identity-iso", that has a stiffness of the identity, _i.e._ the stress is the same as the strain (ignoring units), and a realistic material named "ti-64-bar-RT", which has properties for a titanium alloy (Ti-6Al-4V) bar at room temperature. As the materials are isotropic, the microstructure consists of just a single crystal.  
+
 ## Examples
 There are three examples given.
 1. This uses the "identity-iso" material with a temperature difference of 300C. It has displacement boundary conditions of zero displacement on the whole boundary. The result will be that the mechanical displacement (solution) will be zero. The stress will be the negative of the thermal expansion, because the stress is the stiffness applied to the mechanical strain less the thermal expansion.
