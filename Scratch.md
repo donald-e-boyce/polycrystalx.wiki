@@ -17,6 +17,7 @@ The first two examples show that. They both use the simple material with identit
 
 3. The third example, `linear`, illustrates a typical application. It uses stiffness values for a real material, and the temperature difference varies linearly. 
 
+![alt](url)
 
 ## Inputs
 As usual in `polycrystalx`, there are four inputs, and each is specified by a `key`.
