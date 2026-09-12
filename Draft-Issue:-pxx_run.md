@@ -1,7 +1,15 @@
-The scripts for running jobs in polycrystalx need to be consolidated.  Currently, `pxx_job` is used for single jobs and `pxx_suite` is used for suites of jobs.  We should have a single unified job running script: `ppx_run`.  
+The scripts for running jobs in polycrystalx should be consolidated.  Currently, `pxx_job` is used for single jobs and `pxx_suite` is used for suites of jobs.  The `pxx_job` is run with `mpirun`, while `pxx_suite` runs directly from the command line and calls `mpirun`.  Both scripts take the name of a python module (usually `jobs`  or `jobs.batch`) as an argument. The `pxx_job` always looks for a `job` attribute in the module, while the `pxx_suite` scripts takes an attribute name, defaulting to `job_keys`.  
 
-As it is currently, `pxx_job` is run with `mpi_run` and takes it input from the `job` attribute in the `jobs` module; while `pxx_suite` is run directly and calls `mpi_run`, taking its input from the command line as the attribute name of list of job keys defined in a module, usually the `jobs.batch` module.  The presence of the two different scripts is creating some unnecessary conflicts. In particular, if the `job` attribute is defined in the `jobs/__init__.py` file, it can interfere when loading a job suite from the batch file.  
+It would be very easy to have single script that runs a single job or a suite of jobs, specifying the input module and attribute names with the same defaults.
 
-Also, it is awkward that one script is called by `mpi_run` and the other calls `mpi_run`.  The interface should be consistent and can easily be unified into a single script, extending the `pxx_suite` design.
+I suggest the new script be called  `ppx_run`.  The command line arguments should be:
+- positional arguments:
+  + input_module: module with inputs (name or path)
+  + attribute: name of attribute to run; defaults to `job` for a single job and to `job_keys` for a suite of jobs
 
-The new `pxx_run` command should handle both cases. I suggest the  following:
+- options:
+  + -h, --help: show help message and exit
+  + -n N: number of processes to use
+  + -s, --suite: run a suite of jobs; if not specified then run a single job
+
+It will be much simpler for the user to have a single, consistent interface for running jobs.
